@@ -3,9 +3,9 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sooraj Hegde — AI & Web Dev · CP Grinder",
+  title: "Sooraj Hegde — Software Engineer",
   description:
-    "Portfolio of Sooraj Hegde — Engineering Student at REVA University. AI & Web Dev enthusiast, DSA & Competitive Programming grinder. 400+ DSA problems solved, 2★ CodeChef.",
+    "Sooraj Hegde is an SDE intern at HealthEdge building software systems, full stack applications, and AI products.",
   keywords: [
     "Sooraj Hegde",
     "competitive programming",
@@ -31,23 +31,15 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  const theme = localStorage.getItem('theme') || 'dark';
-                  const isDark = theme === 'dark';
-                  const html = document.documentElement;
-                  if (isDark) {
-                    html.classList.add('dark');
-                    html.classList.remove('light');
-                  } else {
-                    html.classList.remove('dark');
-                    html.classList.add('light');
-                  }
+                  var saved = localStorage.getItem('request-world-theme');
+                  document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : 'dark';
                 } catch (e) {}
               })()
             `,
           }}
         />
       </head>
-      <body className="antialiased" style={{ fontFamily: "'Inter', sans-serif" }}>
+      <body className="antialiased">
         {children}
         <Analytics />
       </body>

@@ -3,7 +3,6 @@
 import { motion, useInView, AnimatePresence } from "motion/react";
 import { useRef, useState } from "react";
 import {
-  ExternalLink,
   Github,
   ChevronRight,
   ChevronDown,
@@ -285,7 +284,7 @@ function CompactProject({ project, index, isInView }: { project: Project; index:
           className="text-foreground/50 text-[0.88rem] mb-4"
           style={{ fontFamily: "'Inter', sans-serif", lineHeight: 1.65 }}
         >
-          "{project.tagline}"
+          &ldquo;{project.tagline}&rdquo;
         </p>
 
         {/* Metrics row */}
